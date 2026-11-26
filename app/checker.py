@@ -2,11 +2,12 @@ import os
 import glob
 from app.config import Config
 import logging
-logger = logging.getLogger(__name__)
-logging.basicConfig()
-logger.setLevel(logging.ERROR)
+
+
 import subprocess
 
+logger = logging.getLogger(__name__)
+logger.setLevel(logging.DEBUG)
 
 class Checker:
     checker={}
@@ -39,6 +40,7 @@ class Checker:
 
     def api_checker(self, user_folder, ex_folder):
         result = self.c_builder(user_folder, ex_folder)
+        logger.debug("ap_checker: result: "+str(result))
         build_logs = result[1]
         ret = result[0]
         test_logs = '\nTesting:\n'
@@ -85,7 +87,7 @@ class Checker:
                         
                         
             #system('rm -r '.$dir.'/../sandbox/*')
-            print(Config.data_dir+"/exercises/"+ex_folder+'/template/input.txt')
+            #print(Config.data_dir+"/exercises/"+ex_folder+'/template/input.txt')
             if os.path.isfile(Config.data_dir+"/exercises/"+ex_folder+'/template/input.txt'):
                 os.system('cp '+Config.data_dir+"/exercises/"+ex_folder+'/input.txt '+user_folder+'/input.txt')
 
@@ -101,6 +103,7 @@ class Checker:
         return [build_logs,exec_logs, test_logs, passed, failed]
 
     def c_checker(self, user_folder, ex_folder):
+        ex_folder = ex_folder[0]
         result_file = user_folder+"/result.log"
         ret_string = ""
         passed = 0
@@ -112,10 +115,13 @@ class Checker:
                 command = 'g++'
             fd.write(command+' -o main main.'+self.lang+'\n')
             logging.debug("building: "+command+' -o main main.'+self.lang+'\n')
-            cmd_array = [command, '-o', 'main', 'main.'+self.lang]
-            cprocess = subprocess.run(cmd_array, cwd=user_folder, capture_output=True)
-            ret_val = cprocess.returncode
-            ret_string += cprocess.stdout.decode("utf8")
+            ret_out = self.c_builder(user_folder, ex_folder)
+            #cprocess = subprocess.run(cmd_array, cwd=user_folder, capture_output=True)
+            #ret_val = cprocess.returncode
+            #ret_string += cprocess.stdout.decode("utf8")
+            ret_val = ret_out[0]
+            ret_string += ret_out[1]
+            
             if ret_val == 0:
                 ret_string += 'build ok\n'
                 # db.savechecks(self.username, "built", 1,self.exercise)
@@ -191,9 +197,19 @@ class Checker:
             command = 'gcc'
         else:
             command = 'g++'
-        logs = command + ' -o main main.' + self.lang + '\n'
+        logs = command + ' -o main.exe main.' + self.lang + '\n'
+        cmd_array = [command, '-o', 'main.exe', 'main.'+self.lang]
+        logger.debug("Checking for lib directory in: "+Config.data_dir+"/exercises/"+ex_folder+"/lib")
+        if os.path.isdir(Config.data_dir+"/exercises/"+ex_folder+"/lib"):
+                lib_files = glob.glob(Config.data_dir+"/exercises/"+ex_folder+"/lib/*.o")
+                for lib_file in lib_files:
+                    cmd_array.append(lib_file)
+        else:        
+            logging.debug("No lib directory found")
+            
         logging.debug("building: " + command + ' -o main main.' + self.lang + '\n')
-        cmd_array = [command, '-o', 'main.exe', 'main.' + self.lang]
+        logger.info(cmd_array)
+        
         cprocess = subprocess.run(cmd_array, cwd=user_folder, capture_output=True)
         ret_val = cprocess.returncode
         logs += cprocess.stdout.decode("utf8")

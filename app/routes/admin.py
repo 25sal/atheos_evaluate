@@ -770,8 +770,8 @@ def upload_users():
         for turno_id, file_path in turno_files.items():
             users = import_reservations(file_path)
             passwords = gen_passwords(len(users))
-            print(users)
-            print(passwords)
+            #print(users)
+            #print(passwords)
             # Creazione delle prenotazioni con l'ID turno
             model_base.create_reservations(np.hstack((users, passwords)), turno_id)
             model_base.create_bc_passwords(np.hstack((users[:, 0].reshape(-1, 1), passwords[:, 2].reshape(-1, 1))))

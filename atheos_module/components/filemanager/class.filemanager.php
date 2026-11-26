@@ -224,7 +224,7 @@ class Filemanager {
 			}
 
 			if(!is_dir($path."/".$object)){
-				$validExtensions = array("txt", "c", "java", "py", "cpp", "vhd", "vhdl");	
+				$validExtensions = array("txt", "c", "java", "py", "cpp", "vhd", "vhdl", "h");	
 				$extension = pathinfo($object, PATHINFO_EXTENSION);
 				if (!in_array(strtolower($extension), $validExtensions)) 
 				  continue;

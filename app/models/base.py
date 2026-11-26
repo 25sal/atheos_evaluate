@@ -459,7 +459,7 @@ def getAccessToken(user_id):
     t = text('SELECT access_token FROM  users  WHERE id=:val')
     result = db.session.execute(t, {'val':user_id}).fetchall()
     count = len(result)
-    print(result,count,user_id)
+    logger.info(f"Access token for user {user_id}: {result}, count: {count}")
     if  count>0:
         return result[0]
 
@@ -533,7 +533,7 @@ def create_bc_passwords(users):
         db.session.commit()
 
 def create_projects(users, lang):
-    print(users)
+    #print(users)
     for user in users:
         query = text("INSERT projects (userid,name,description,language,exercise) \
             VALUES (:userid,:name, :desc,:lang,:exercise)")
@@ -559,7 +559,6 @@ def get_user_by_turno(turno):
     return rows
 
 def update_projects(users, lang):
-    print(users)
     for user in users:
         query = text("UPDATE projects SET language = :lang, exercise = :exercise WHERE userid = :userid")
         db.session.execute(query,{'userid':user[0], 'lang': lang, 'exercise':int(user[1])})

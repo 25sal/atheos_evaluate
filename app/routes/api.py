@@ -27,8 +27,9 @@ from flask_jwt_extended import jwt_required
 from flask_jwt_extended import JWTManager
 from flask_jwt_extended import set_access_cookies
 from flask_jwt_extended import unset_jwt_cookies
+
 logger = logging.getLogger(__name__)
-logging.basicConfig()
+
 
 login_manager=LoginManager()
 
@@ -76,7 +77,6 @@ def login():
                return jsonify({"message": "second authentication disabled"})
             '''
             access_token = create_access_token(identity=user.email)
-            print(access_token)
             #base.saveAccessToken(access_token,user.id)
             '''
             should return false if token already saved
@@ -94,13 +94,11 @@ def login():
 @api_bp.route('/api/exercise', methods = ['GET','POST'])
 @jwt_required()
 def exercise():
-    print(get_jwt()["exp"])
 
     exId = getproject(get_jwt_identity())
     #isexam = 0;
     #if 'exams' in session.keys() and session["exams"]==1:
     #    isexam = 1
-    print(get_jwt()["exp"])
     extext = getexercisetext(exId['exercise'],1) #TODO: quando implementiamo di nuovo le esercitazioni sostituire 1 con isexam
     return jsonify({"htmlpage": str(extext)})
 
@@ -114,8 +112,9 @@ def exec():
     exer_folder  = str(getexercisefolder(exId['exercise'], Config.exams)[0])
     
     user_folder = Config.users_dir + "/" + get_jwt_identity() + "/" + exer_folder
-    print(user_folder, exer_folder, file=sys.stderr)
+    logger.info(user_folder+" "+exer_folder)
     logs = ""
+
     if os.path.isdir(user_folder):
         checker = Checker(get_jwt_identity(),exId["language"],exId['exercise'])
         logs = checker.api_checker(user_folder, exer_folder)
@@ -148,12 +147,11 @@ def build():
     exId = getproject(get_jwt_identity())
     
     exer_folder  = getexercisefolder(exId['exercise'], Config.exams)
-    print(exer_folder, file=sys.stderr)
     user_folder = Config.users_dir + "/" + get_jwt_identity() + "/" + str(exer_folder[0])
     logs = ""
     if os.path.isdir(user_folder):
         checker = Checker(get_jwt_identity(),exId["language"],exId['exercise'])
-        res = checker.c_builder(user_folder, exer_folder)
+        res = checker.c_builder(user_folder, exer_folder[0])
         for key in checker.checks.keys():
             savechecks(get_jwt_identity(), key, checker.checks[key], exId['exercise'])
     return res[1]

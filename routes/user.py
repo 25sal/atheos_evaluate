@@ -17,9 +17,9 @@ import shutil
 from app.checker import Checker
 import logging
 from sqlalchemy import text
+import subprocess
 
 logger = logging.getLogger(__name__)
-logging.basicConfig()
 
 login_manager=LoginManager()
 
@@ -82,7 +82,7 @@ def atheos_login():
                 login_user(user, remember=True, duration=timedelta(days=30))
                 session['userid'] = user.id
                 session['username'] = user.email
-                print(user.email)
+                logger.info(f"User logged in: {user.email}")
                 return "logged successful"
         else:
             flash("Oops! User doesn't exist.")
@@ -188,9 +188,11 @@ def test_grid():
 
     if not os.path.isdir(user_folder):
         os.makedirs(user_folder, 0o755, True)
-        os.system("cd "+user_folder+"&&git init > /dev/null")
-        os.system("cd "+user_folder+'&&git config  user.email "platform@localhost"')
-        os.system("cd "+user_folder+'&&git config  user.name "platform"')
+        subprocess.run(["chmod", "-R", "755", user_folder])
+        
+        subprocess.run(["git", "init"], cwd=user_folder)
+        subprocess.run(["git", "config", "user.email", "platform@localhost"], cwd=user_folder)
+        subprocess.run(["git", "config", "user.name", "platform"], cwd=user_folder)
 
         if os.path.isdir(Config.data_dir+"/exercises/"+str(exer_folder[0])+"/template"):
             files = glob.glob(Config.data_dir+"/exercises/"+str(exer_folder[0])+"/template/*")
@@ -198,10 +200,10 @@ def test_grid():
                 if os.path.isfile(file):
                     shutil.copy(file, user_folder+"/"+os.path.basename(file))
                 else:
-                    print(file)
-        os.system("cd "+user_folder+"&&git add *."+session["language"])
-        os.system("cd "+user_folder+'&&git commit -a -m "first commit" > /dev/null')
-
+                    logger.info(f"Error copying file: {file}")
+        subprocess.run(["git", "add", "*."+session["language"]], cwd=user_folder)
+        subprocess.run(["git", "commit", "-a", "-m", "first commit"], cwd=user_folder, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        
 
 
     page = '<?xml version = "1.0" encoding="UTF-8"?>'
@@ -213,7 +215,7 @@ def test_grid():
     files = glob.glob(user_folder+"/*")
     i = 1
     for file in files:
-        if file.endswith(session["language"]) or file.endswith(".txt") :
+        if file.endswith(session["language"]) or file.endswith(".txt") or file.endswith(".h"):
             page += '<row id="'+str(i)+'"><cell>'+os.path.basename(file)+'</cell>'
             fmdate =  os.path.getmtime(file)
             page += '<cell>'+time.strftime("%F %d %Y %H:%i:%s.", time.gmtime(fmdate))+'</cell></row>'
