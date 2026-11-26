@@ -2,7 +2,7 @@
     "admin": {
         "password": "$2y$10$wlSieKeKKShdClkSuGZUsOwc8U4b6FUpYq605oEvHp5BDSvdE66Q6",
         "resetPassword": false,
-        "activeProject": "/var/www/html/",
+        "activeProject": "\/var\/www\/html\/",
         "creationDate": "2023-07-13 12:09:56",
         "lastLogin": "2023-08-06 11:38:59",
         "permissions": [
@@ -12,7 +12,7 @@
         ],
         "userACL": "full",
         "activeName": "Atheos IDE",
-        "activePath": "/var/www/html"
+        "activePath": "\/var\/www\/html"
     },
     "test": {
         "password": "$2y$10$BYyH.PV7hASoLeE4aKZTJOH47iXHcwWo64vx7DyFbLbfU2R3KjTK6",
@@ -25,153 +25,9 @@
             "write"
         ],
         "userACL": [
-            "/home/evaluatex/users/test/c/et2"
+            "\/home\/evaluatex\/users\/test\/c\/et2"
         ],
         "activeName": "test",
-        "activePath": "/home/evaluatex/users/test/c/et2"
-    },
-    "a13003203": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$/X8Bq1uiKMP5L7sqMfgXoe.AzW1iQPACNgc6GbONvDtKYh0TnpmHS",
-        "activeName": "a13003203",
-        "userACL": [
-            "/home/evaluatex/users/a13003203/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/a13003203/c/traccia"
-    },
-    "a13002743": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$rfm74KVhOBlbaNtudXR7OeeNwRw9NqlNfyPkMESbFB6eTELIQYGjS",
-        "activeName": "a13002743",
-        "userACL": [
-            "/home/evaluatex/users/a13002743/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/a13002743/c/traccia"
-    },
-    "a13002928": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$op06ljZjJLVR6XTEhtcn8Ows.hD6/98VHLY.xAJ6XFqlKgwa53s0S",
-        "activeName": "a13002928",
-        "userACL": [
-            "/home/evaluatex/users/a13002928/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/a13002928/c/traccia"
-    },
-    "a13003107": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$dhUfb1i7gUkv2xUAjS8N6uV5Um5KFkOQEGdY3D82eHlXO2sC3ybpq",
-        "activeName": "a13003107",
-        "userACL": [
-            "/home/evaluatex/users/a13003107/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/a13003107/c/traccia"
-    },
-    "a13003106": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$Rd0u5VlF4uZg7fHbTsYV8eWqOfPt5vIBDVKQwZKgz7Fhd3h3HdX3i",
-        "activeName": "a13003106",
-        "userACL": [
-            "/home/evaluatex/users/a13003106/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/a13003106/c/traccia"
-    },
-    "a13003130": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$kQwcmCnn8KPJ5lLmvi12AOmAaRy3dP3N4cCWgJTBUFWfgwAKtnnJi",
-        "activeName": "a13003130",
-        "userACL": [
-            "/home/evaluatex/users/a13003130/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/a13003130/c/traccia"
-    },
-    "b04000045": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$zxrzhmk2Ue9aVtldHpBp3uSuGrO9wljaSfClzKZXTmjvJXLPAvmKi",
-        "activeName": "b04000045",
-        "userACL": [
-            "/home/evaluatex/users/b04000045/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/b04000045/c/traccia"
-    },
-    "b04000037": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$x9uSiYVURvBU0nhTTiVWp.MhlZvlpiYMuMriv4pEvhLrrLWzDPPYG",
-        "activeName": "b04000037",
-        "userACL": [
-            "/home/evaluatex/users/b04000037/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/b04000037/c/traccia"
-    },
-    "b04000101": {
-        "resetPassword": false,
-        "creationDate": "2023-07-12 23:10:23",
-        "activeProject": "",
-        "lastLogin": "2023-09-08 03:02:22",
-        "permissions": [
-            "read",
-            "write"
-        ],
-        "password": "$2b$12$erZaeBoCt3riHLhhYURT5Oz.EQpX6h0mhqw9ypNyoiOpl7S1Vzoaq",
-        "activeName": "b04000101",
-        "userACL": [
-            "/home/evaluatex/users/b04000101/c/traccia"
-        ],
-        "activePath": "/home/evaluatex/users/b04000101/c/traccia"
+        "activePath": "\/home\/evaluatex\/users\/test\/c\/et2"
     }
 }
